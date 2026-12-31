@@ -118,7 +118,7 @@
 
 <script>
 /* ================= 設定 ================= */
-var PAGE_VER = 'v16（1151231）';
+var PAGE_VER = 'v17（1151231）';
 // 部署 Apps Script 後，把網頁應用程式網址（/exec 結尾）貼在這裡
 var API_URL = 'https://script.google.com/macros/s/AKfycbwKgfqNOy3IrTMPpP2tKBCLafIUr-WsoVOpmK_CLLz9qRZMv9Zw_GME1K-vlYuuZ_o-Gw/exec';
 var TOKEN = '', ME = null, LIST = [], STORES = [], VIEW = 'apply', EDIT = null, QUOTA = null, LEVELS = [], PICK = null, APAD = null, FILTER = '', QUERY = '';
@@ -276,7 +276,7 @@ function renderApply(){
     '<label class="f">店別<select id="aStore"><option value="">請選擇</option>' + STORES.map(function(s){ return '<option>' + esc(s.store) + '</option>'; }).join('') + '</select></label>' +
     '<label class="f">事業部門<input type="text" id="aDept" list="depts" maxlength="40"></label><datalist id="depts">' + depts.map(function(d){ return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>' +
     '<label class="f">職稱<input type="text" id="aTitle" maxlength="40"></label></div><div id="aRoster"></div>' +
-    '<p class="note">申請日期：<span id="aDay">' + today() + '</span>，以送出當天為準</p></div>' +
+    '<p class="note">申請日期：<span id="aDay">' + today() + '</span></p></div>' +
   '<div class="card"><h2>獎懲項目</h2><p class="note">一張單選一個等級，獎金和扣獎金比例會依公司規則自動帶入。</p><div id="aItems"></div><div id="aQuota"></div></div>' +
   '<div class="card"><h2>獎懲說明</h2><label class="f"><textarea id="aDesc" aria-label="獎懲說明" maxlength="2000"></textarea></label></div>' +
   '<div class="card"><h2>填單人簽名</h2><div id="aSum" class="box ok"></div>' +
