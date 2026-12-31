@@ -118,7 +118,7 @@
 
 <script>
 /* ================= 設定 ================= */
-var PAGE_VER = 'v15（1151229）';
+var PAGE_VER = 'v16（1151231）';
 // 部署 Apps Script 後，把網頁應用程式網址（/exec 結尾）貼在這裡
 var API_URL = 'https://script.google.com/macros/s/AKfycbwKgfqNOy3IrTMPpP2tKBCLafIUr-WsoVOpmK_CLLz9qRZMv9Zw_GME1K-vlYuuZ_o-Gw/exec';
 var TOKEN = '', ME = null, LIST = [], STORES = [], VIEW = 'apply', EDIT = null, QUOTA = null, LEVELS = [], PICK = null, APAD = null, FILTER = '', QUERY = '';
@@ -462,8 +462,8 @@ function sheetHtml(d){
   var over = [r['大過'] === '' ? '' : '大過 ' + cnt('大過'), r['小過'] === '' ? '' : '小過 ' + cnt('小過')].filter(Boolean).join('<br>');
   var th = function(a){ return a.map(function(x){ return '<th>' + x + '</th>'; }).join(''); }, td = function(a){ return a.map(function(x){ return '<td>' + x + '</td>'; }).join(''); };
   var cols = function(first, n){ var h = '<colgroup><col style="width:' + first + '%">'; for (var i = 0; i < n; i++) h += '<col>'; return h + '</colgroup>'; };
-  // 欄位位置照紙本，跟簽核先後無關
-  var sg = ['總經理', '人資部', '財務部', '區經理', '填單人'].map(function(n){ return d.stages.find(function(s){ return s.role === n; }); });
+  // 由右到左跟預設簽核順序一致：填單人、區經理、人資部、財務部、總經理
+  var sg = ['總經理', '財務部', '人資部', '區經理', '填單人'].map(function(n){ return d.stages.find(function(s){ return s.role === n; }); });
   return '<div class="sheetwrap"><div class="sheet"><div class="hd"><img alt="長春健康素食餐飲連鎖" src="' + $('#logo').src + '"><b>獎懲建議申請書</b><span>申請日期：' + esc(day[0]) + ' 年 ' + esc(day[1]) + ' 月 ' + esc(day[2]) + ' 日</span></div><div class="frame">' +
     '<table><colgroup>' + '<col style="width:8%"><col style="width:17%">'.repeat(4) + '</colgroup><tr><th>事業<br>部門</th><td>' + fit(r['事業部門'], 114) + '</td><th>店別</th><td>' + fit(r['店別'], 114) + '</td><th>職稱</th><td>' + fit(r['職稱'], 114) + '</td><th>姓名</th><td>' + fit(r['姓名'], 114) + '</td></tr></table>' +
     '<table>' + cols(8, 6) + '<tr><th rowspan="2">獎勵</th>' + th(['獎金', '嘉獎', '小功', '大功']) + '<th colspan="2">其他</th></tr><tr>' + td([yuan('獎金'), cnt('嘉獎'), cnt('小功'), cnt('大功')]) + '<td colspan="2">' + fit(r['其他獎勵'], 200) + '</td></tr></table>' +
